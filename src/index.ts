@@ -15,21 +15,18 @@ main(obj); //* Duck Typing
 
 //* private 속성을 사용하고 싶을 때
 abstract class AC {
-  private name: string;
   public hello: string;
 
-  constructor(name: string, hello: string) {
-    this.name = name;
+  constructor(hello: string) {
     this.hello = hello;
   }
 }
 
 abstract class AC2 {
-  constructor(private name: string, public hello: string) {}
+  constructor(public hello: string) {}
 }
 
 const ac: AC = {
-  name: 'name',
   hello: 'hello',
 };
 
