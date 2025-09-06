@@ -1,0 +1,14 @@
+{
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": ["comment", "comment punctuation.definition.comment"],
+        "settings": {
+          "foreground": "#EFDC05",
+          "fontStyle": ""
+        }
+      }
+    ],
+    "comments": ""
+  }
+}
