@@ -6,7 +6,6 @@ export default abstract class Grimpan {
   }
 
   abstract initialize(): void;
-  abstract initializeMenu(): void;
 
   static getInstance() {
     // 리스코프 치환 원칙 위반이나, abstract class 단독으로 쓰이지 않으므로 넘어간다.

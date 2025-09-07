@@ -1,33 +1,13 @@
-import type Grimpan from './AbstractGrimpan';
-import AbstractGrimpanFactory from './AbstractGrimpanFactory';
-import ChromeGrimpan from './ChromeGrimpan';
-import IEGrimpan from './IEGrimpan';
-
-class ChromeGrimpanFactory extends AbstractGrimpanFactory {
-  static override createGrimpan() {
-    return ChromeGrimpan.getInstance();
-  }
-}
-
-class IEGrimpanFactory extends AbstractGrimpanFactory {
-  static override createGrimpan() {
-    return IEGrimpan.getInstance();
-  }
-}
-
-//! OCP 위반
-function grimapanFactory(type: string) {
-  if (type === 'ie') {
-    return IEGrimpan.getInstance();
-  } else if (type === 'chrome') {
-    return ChromeGrimpan.getInstance();
-  } else {
-    throw new Error('일치하는 type이 없습니다');
-  }
-}
+import { ChromeGrimpanFactory } from './GrimpanFactory';
 
 function main() {
-  const grimpan = ChromeGrimpanFactory.createGrimpan();
+  const factory = ChromeGrimpanFactory;
+  const grimpan = factory.createGrimpan();
+  const grimpanMenu = factory.createGrimpanMenu(grimpan);
+  const grimpanHistory = factory.createGrimpanHistory(grimpan);
   grimpan.initialize();
-  grimpan.initializeMenu();
+  grimpanMenu.initialize();
+  grimpanHistory.initialize();
 }
+
+main();
