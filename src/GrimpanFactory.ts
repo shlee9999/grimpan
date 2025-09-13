@@ -10,7 +10,7 @@ export abstract class AbstractGrimpanFactory {
   static createGrimpan() {
     throw new Error('하위 클래스에서 구현하셔야 합니다.');
   }
-  static createGrimpanMenu(grimpan: Grimpan) {
+  static createGrimpanMenu(grimpan: Grimpan, dom: HTMLElement) {
     throw new Error('하위 클래스에서 구현하셔야 합니다.');
   }
   static createGrimpanHistory(grimpan: Grimpan) {
@@ -22,8 +22,11 @@ export class IEGrimpanFactory extends AbstractGrimpanFactory {
   static override createGrimpan() {
     return IEGrimpan.getInstance();
   }
-  static override createGrimpanMenu(grimpan: IEGrimpan): IEGrimpanMenu {
-    return IEGrimpanMenu.getInstance(grimpan);
+  static override createGrimpanMenu(
+    grimpan: IEGrimpan,
+    dom: HTMLElement
+  ): IEGrimpanMenu {
+    return IEGrimpanMenu.getInstance(grimpan, dom);
   }
   static override createGrimpanHistory(grimpan: IEGrimpan): IEGrimpanHistory {
     return IEGrimpanHistory.getInstance(grimpan);
@@ -34,8 +37,11 @@ export class ChromeGrimpanFactory extends AbstractGrimpanFactory {
   static override createGrimpan() {
     return ChromeGrimpan.getInstance();
   }
-  static override createGrimpanMenu(grimpan: ChromeGrimpan): ChromeGrimpanMenu {
-    return ChromeGrimpanMenu.getInstance(grimpan);
+  static override createGrimpanMenu(
+    grimpan: ChromeGrimpan,
+    dom: HTMLElement
+  ): ChromeGrimpanMenu {
+    return ChromeGrimpanMenu.getInstance(grimpan, dom);
   }
   static override createGrimpanHistory(
     grimpan: ChromeGrimpan

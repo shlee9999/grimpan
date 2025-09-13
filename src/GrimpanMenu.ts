@@ -1,36 +1,108 @@
 import type Grimpan from './AbstractGrimpan.js';
 import type ChromeGrimpan from './ChromeGrimpan.js';
+import { GrimpanMenuBtn, GrimpanMenuInput } from './GrimpanMenuBtn.js';
 import type IEGrimpan from './IEGrimpan.js';
 
-export abstract class AbstractGrimpanMenu {
+export abstract class GrimpanMenu {
   grimpan: Grimpan;
-  protected constructor(grimpan: Grimpan) {
+  dom: HTMLElement;
+  protected constructor(grimpan: Grimpan, dom: HTMLElement) {
     this.grimpan = grimpan;
+    this.dom = dom;
   }
 
-  abstract initialize(): void;
-  static getInstance(grimpan: Grimpan) {}
+  abstract initialize(types: BtnType[]): void;
+  static getInstance(grimpan: Grimpan, dom: HTMLElement) {}
 }
 
-export class IEGrimpanMenu extends AbstractGrimpanMenu {
+export class IEGrimpanMenu extends GrimpanMenu {
   private static instance: IEGrimpanMenu;
 
-  override initialize(): void {}
-  static override getInstance(grimpan: IEGrimpan): IEGrimpanMenu {
+  override initialize(types: BtnType[]): void {}
+  static override getInstance(
+    grimpan: IEGrimpan,
+    dom: HTMLElement
+  ): IEGrimpanMenu {
     if (!this.instance) {
-      this.instance = new IEGrimpanMenu(grimpan);
+      this.instance = new IEGrimpanMenu(grimpan, dom);
     }
     return this.instance;
   }
 }
 
-export class ChromeGrimpanMenu extends AbstractGrimpanMenu {
+type BtnType =
+  | 'back'
+  | 'forward'
+  | 'color'
+  | 'pipette'
+  | 'pen'
+  | 'circle'
+  | 'rectangle'
+  | 'eraser'
+  | 'save';
+export class ChromeGrimpanMenu extends GrimpanMenu {
   private static instance: ChromeGrimpanMenu;
 
-  override initialize(): void {}
-  static override getInstance(grimpan: ChromeGrimpan): ChromeGrimpanMenu {
+  override initialize(types: BtnType[]): void {
+    types.forEach(this.drawButtonByType.bind(this));
+  }
+
+  drawButtonByType(type: BtnType) {
+    switch (type) {
+      case 'back': {
+        const btn = new GrimpanMenuBtn.Builder(this, '뒤로').build();
+        btn.draw();
+        return btn;
+      }
+      case 'forward': {
+        const btn = new GrimpanMenuBtn.Builder(this, '앞으로').build();
+        btn.draw();
+        return btn;
+      }
+      case 'color': {
+        const btn = new GrimpanMenuInput.Builder(this, '컬러').build();
+        btn.draw();
+        return btn;
+      }
+      case 'pipette': {
+        const btn = new GrimpanMenuBtn.Builder(this, '스포이드드').build();
+        btn.draw();
+        return btn;
+      }
+      case 'pen': {
+        const btn = new GrimpanMenuBtn.Builder(this, '펜').build();
+        btn.draw();
+        return btn;
+      }
+      case 'circle': {
+        const btn = new GrimpanMenuBtn.Builder(this, '원').build();
+        btn.draw();
+        return btn;
+      }
+      case 'rectangle': {
+        const btn = new GrimpanMenuBtn.Builder(this, '사각형').build();
+        btn.draw();
+        return btn;
+      }
+      case 'eraser': {
+        const btn = new GrimpanMenuBtn.Builder(this, '지우개').build();
+        btn.draw();
+        return btn;
+      }
+      case 'save': {
+        const btn = new GrimpanMenuBtn.Builder(this, '저장').build();
+        btn.draw();
+        return btn;
+      }
+    }
+  }
+
+  static override getInstance(
+    grimpan: ChromeGrimpan,
+    dom: HTMLElement
+  ): ChromeGrimpanMenu {
     if (!this.instance) {
-      this.instance = new ChromeGrimpanMenu(grimpan);
+      this.instance = new ChromeGrimpanMenu(grimpan, dom);
     }
     return this.instance;
   }
